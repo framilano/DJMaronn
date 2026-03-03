@@ -57,7 +57,8 @@ export async function autoCompleteSongs(interaction) {
                 //Doing some parsing and slicing of results, max length for name and value is 100
                 let name_string = t.title + " - " + t.author;
                 name_string = name_string.slice(0, 99);
-                let url = t.url.split('?')[0]
+                //let url = t.url.split('?')[0] //for soundcloud
+                let url = t.url //for youtube
                 let value_string = url.length > 100 ? name_string : url
                 return {
                     name: name_string.slice(0, 99),

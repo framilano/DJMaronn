@@ -1,7 +1,8 @@
 import { Client, GatewayIntentBits } from 'discord.js';
 import jsonData from './config.json' with { type: "json" };
 import { Player } from 'discord-player';
-import { SoundcloudExtractor  } from 'discord-player-soundcloud';
+//import { SoundcloudExtractor  } from 'discord-player-soundcloud';
+import { YoutubeiExtractor   } from "discord-player-youtubei";
 import { play, stop, skip, shuffle, loop, pause, filters } from './src/musicplayer.js';
 import { autoCompleteSongs, autoCompleteFilters } from './src/autocomplete.js';
 import { deleteOldBotMessagesCommand, checkCommandPermissions } from './src/discord-utils.js';
@@ -19,24 +20,15 @@ const player = new Player(client);
 handle_events(player, client)
 
 
-/** 
-  //Registering Youtube Extractor
-  const proxyAgent = new ProxyAgent({
-    uri: new URL(jsonData.proxyUrl)
-  })
-  const youtubeExtractorOptions = {
-    "proxy": proxyAgent,
-    "cookie": jsonData.cookie,
-    generateWithPoToken: true,
-    streamOptions: {
-      useClient: "WEB_EMBEDDED"
-    }
-  }
-  player.extractors.register(YoutubeiExtractor, youtubeExtractorOptions)
-*/
+// Enables SoundCloud Extractor
+//await player.extractors.register(SoundcloudExtractor);
 
-// Enables default extractor
-await player.extractors.register(SoundcloudExtractor);
+// Enables Youtube Extractor
+await player.extractors.register(YoutubeiExtractor  , {
+  cookie: "cookies.txt",
+  logLevel: "ALL",
+  useYoutubeDL: true,
+});
 
 client.on('interactionCreate', async interaction => {
   if (interaction.isChatInputCommand()) await handleChatCommands(interaction);
@@ -45,14 +37,15 @@ client.on('interactionCreate', async interaction => {
 });
 
 async function handleButtons(interaction) {
+  if (!checkCommandPermissions(interaction)) return
   if (interaction.customId == 'stop') await stop(interaction)
   if (interaction.customId == 'pause') await pause(interaction)
   if (interaction.customId == 'next_track') await skip(interaction)
   if (interaction.customId == 'shuffle') await shuffle(interaction)
-
 }
 
 async function handleAutoComplete(interaction) {
+  if (!checkCommandPermissions(interaction)) return
   if (interaction.commandName == 'play') await autoCompleteSongs(interaction)
   if (interaction.commandName == 'filters') await autoCompleteFilters(interaction)
 }

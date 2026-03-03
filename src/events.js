@@ -9,7 +9,8 @@ const funny_things_to_do = [
   "Sta aspettando Paladins 2 😔",
   "Sta facendo una tripla con Lux 🎥",
   "Sta sparando dall'altra macchina 🚗",
-  "Sta facendo un Easter Egg 🐣"
+  "Sta facendo un Easter Egg 🐣",
+  "Sta scombando con Jin su Tekken 🥊🕹️"
 ]
 
 const stop_btn = new ButtonBuilder()
@@ -35,7 +36,7 @@ const shuffle_btn = new ButtonBuilder()
 const playback_btns = new ActionRowBuilder()
 .addComponents(stop_btn, pause_btn, next_track_btn, shuffle_btn);
 
-const defaultLoopMode = QueueRepeatMode.AUTOPLAY
+const defaultLoopMode = QueueRepeatMode.QUEUE
 
 /**
  * Enqueue song
@@ -74,7 +75,7 @@ export function handle_events (player, client) {
             msgSource: queue.metadata.channel,
             url: track.url,
             thumbnail: track.thumbnail ? track.thumbnail : null,    //Checking if thumbnail is something first...
-            description: `There are still ${queue.size} songs in queue`,
+            description: `There are ${queue.size} songs left in queue`,
             color: "#181818",
             listOfFields: [
                 { name: "Duration", value: track.duration, inline: true },
