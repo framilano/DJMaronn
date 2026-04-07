@@ -24,6 +24,7 @@ handle_events(player, client)
 //await player.extractors.register(SoundcloudExtractor);
 
 // Enables Youtube Extractor
+
 await player.extractors.register(YoutubeiExtractor  , {
   cookie: "cookies.txt",
   logLevel: "ALL",

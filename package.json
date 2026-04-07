@@ -4,11 +4,12 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "@snazzah/davey": "^0.1.9",
+    "@snazzah/davey": "^0.1.11",
     "discord-player": "^7.2.0",
     "discord-player-soundcloud": "^1.0.7",
-    "discord-player-youtubei": "^2.0.0-dev",
-    "discord.js": "^14.25.1",
-    "undici": "^7.22.0"
+    "discord-player-youtubei": "^2.0.0-dev.2",
+    "discord.js": "^14.26.2",
+    "undici": "^8.0.2",
+    "youtube-dl-exec": "^3.1.4"
   }
 }

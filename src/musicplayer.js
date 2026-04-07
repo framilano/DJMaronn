@@ -22,7 +22,8 @@ export async function play(interaction) {
   await interaction.deferReply(); //Telling discord to have patience with this command
   const query = interaction.options.getString('song', true);
   
-  let sanitizedQuery = query.trim().replace("www.", "") //Removing www. from youtube urls when copy pasting
+  //let sanitizedQuery = query.trim().split('watch?v=')[1].split('?')[0]
+  let sanitizedQuery = query.trim()
   
   info(interaction, `Sanitized query: ${sanitizedQuery}`)
   
@@ -45,7 +46,7 @@ export async function play(interaction) {
   
   //Actually play the music
   try {
-    result = await player.play(voiceChannel, sanitizedQuery, { requestedBy: interaction.user, nodeOptions: queueCreationOptions })
+    result = await player.play(voiceChannel, sanitizedQuery, { requestedBy: interaction.user, nodeOptions: queueCreationOptions, searchEngine: "youtube" })
   } catch (e) {
     // Handle any errors that occur
     error(interaction.channelId, e.message);
