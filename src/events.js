@@ -15,12 +15,12 @@ const funny_things_to_do = [
 
 const stop_btn = new ButtonBuilder()
 .setCustomId('stop')
-.setStyle((ButtonStyle.Primary))
+.setStyle((ButtonStyle.Danger))
 .setEmoji('⏹️');
 
 const pause_btn = new ButtonBuilder()
 .setCustomId('pause')
-.setStyle((ButtonStyle.Primary))
+.setStyle((ButtonStyle.Success))
 .setEmoji('⏯️');
 
 const next_track_btn = new ButtonBuilder()
@@ -52,7 +52,7 @@ export function handle_events (player, client) {
     
     player.events.on(GuildQueueEvent.PlayerError, (queue, errorObj) => {
         // Emitted when the audio player errors while streaming audio track
-        error(null, `Player error event: ${error.errorObj}`);
+        error(null, `Player error event: ${errorObj.code}`);
         error(null, errorObj);
     });
     

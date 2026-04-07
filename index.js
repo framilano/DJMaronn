@@ -25,7 +25,7 @@ handle_events(player, client)
 
 // Enables Youtube Extractor
 
-await player.extractors.register(YoutubeiExtractor  , {
+await player.extractors.register(YoutubeiExtractor, {
   cookie: "cookies.txt",
   logLevel: "ALL",
   useYoutubeDL: true,
