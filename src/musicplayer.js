@@ -46,7 +46,7 @@ export async function play(interaction) {
   
   //Actually play the music
   try {
-    result = await player.play(voiceChannel, sanitizedQuery, { requestedBy: interaction.user, nodeOptions: queueCreationOptions })
+    result = await player.play(voiceChannel, sanitizedQuery, { requestedBy: interaction.user, nodeOptions: queueCreationOptions, searchEngine: "youtube" })
   } catch (e) {
     // Handle any errors that occur
     error(interaction.channelId, e.message);
