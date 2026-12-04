@@ -4,9 +4,17 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "discord-player": "^7.1.0",
-    "discord-player-soundcloud": "^1.0.7",
-    "discord.js": "^14.24.2",
-    "undici": "^7.16.0"
+    "@discordjs/opus": "^0.11.0",
+    "@discordjs/voice": "^0.19.2",
+    "bgutils-js": "^4.0.3",
+    "discord-player": "^7.2.0",
+    "discord-player-soundcloud": "^1.1.0",
+    "discord-player-youtubei": "^3.1.4",
+    "discord-speech-recognition": "^4.0.0",
+    "discord.js": "^14.28.1",
+    "googlevideo": "^5.1.0",
+    "opusscript": "^0.1.1",
+    "simple-ytdl-core": "^1.2.2",
+    "youtube-dl-exec": "^3.1.20"
   }
 }

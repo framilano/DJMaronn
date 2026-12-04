@@ -22,6 +22,7 @@ export async function play(interaction) {
   await interaction.deferReply(); //Telling discord to have patience with this command
   const query = interaction.options.getString('song', true);
   
+  //let sanitizedQuery = query.trim().split('watch?v=')[1].split('?')[0]
   let sanitizedQuery = query.trim()
   
   info(interaction, `Sanitized query: ${sanitizedQuery}`)
@@ -59,7 +60,7 @@ export async function play(interaction) {
     sendEmbedded({
       title: `Adding "${result.track.title}" to the queue`, 
       msgSource: interaction, 
-      description: `There are ${queue.size} songs in queue`,
+      description: `There are ${queue.size} songs left in queue`,
       url: result.track.url, 
       editReply: true
     })
@@ -115,18 +116,25 @@ export async function skip(interaction) {
   if (skips) number_of_skips = skips
   if (number_of_skips < 1) number_of_skips = 1
 
+  
+  
   if (number_of_skips > queue.size) {
-    if (queue.repeatMode == 3) {
+    info(interaction, "Repeat mode is currently " + queue.repeatMode)
+    if (queue.repeatMode == 3) {  //Autoplay
       await sendEmbedded({title: 'Searching for a new song in autoplay...', msgSource: interaction})
       queue.node.skip();
+      return
+    } else if((queue.repeatMode == 1 || queue.repeatMode == 2) && queue.size == 0) {
+      info(interaction, `Queue is in repeat mode ${number_of_skips} and queue size is 0, repeating current track...`)
+      queue.addTrack(queue.currentTrack)
     } else {
       await sendEmbedded({title: 'You skipped over queue\'s length, stopping playback', msgSource: interaction})
       player.events.emit(GuildQueueEvent.PlayerFinish, queue, queue.currentTrack);
       queue.delete()
+      return
     }
-    return
   }
-
+  
   let track_target = queue.tracks.at(number_of_skips-1)
   info(interaction, `Target track is ${track_target}`)
   queue.node.skipTo(track_target) 
@@ -155,6 +163,8 @@ export async function loop(interaction) {
 
   // Set the loop mode
   queue.setRepeatMode(loopMode);
+
+  info(interaction, "Set to repeat mode " + loopMode);
 
   // Send a confirmation message
   await sendEmbedded({title: `Loop mode set to ${Object.keys(QueueRepeatMode).find(key => QueueRepeatMode[key] == loopMode)}`, msgSource: interaction})

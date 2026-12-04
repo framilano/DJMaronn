@@ -9,17 +9,18 @@ const funny_things_to_do = [
   "Sta aspettando Paladins 2 😔",
   "Sta facendo una tripla con Lux 🎥",
   "Sta sparando dall'altra macchina 🚗",
-  "Sta facendo un Easter Egg 🐣"
+  "Sta facendo un Easter Egg 🐣",
+  "Sta scombando con Jin su Tekken 🥊🕹️"
 ]
 
 const stop_btn = new ButtonBuilder()
 .setCustomId('stop')
-.setStyle((ButtonStyle.Primary))
+.setStyle((ButtonStyle.Danger))
 .setEmoji('⏹️');
 
 const pause_btn = new ButtonBuilder()
 .setCustomId('pause')
-.setStyle((ButtonStyle.Primary))
+.setStyle((ButtonStyle.Success))
 .setEmoji('⏯️');
 
 const next_track_btn = new ButtonBuilder()
@@ -35,7 +36,7 @@ const shuffle_btn = new ButtonBuilder()
 const playback_btns = new ActionRowBuilder()
 .addComponents(stop_btn, pause_btn, next_track_btn, shuffle_btn);
 
-const defaultLoopMode = QueueRepeatMode.AUTOPLAY
+const defaultLoopMode = QueueRepeatMode.QUEUE
 
 /**
  * Enqueue song
@@ -43,6 +44,19 @@ const defaultLoopMode = QueueRepeatMode.AUTOPLAY
  * @param {Client} client 
  */
 export function handle_events (player, client) {
+
+    player.on('debug', async (message) => {
+    // Emitted when the player sends debug info
+    // Useful for seeing what dependencies, extractors, etc are loaded
+    console.log(`General player debug event: ${message}`);
+    });
+    
+    player.events.on('debug', async (queue, message) => {
+    // Emitted when the player queue sends debug info
+    // Useful for seeing what state the current queue is at
+    console.log(`Player debug event: ${message}`);
+    });
+
     player.events.on(GuildQueueEvent.Error, (queue, errorObj) => {
         // Emitted when the player queue encounters error
         error(null, `General player error event: ${errorObj.message}`);
@@ -51,7 +65,7 @@ export function handle_events (player, client) {
     
     player.events.on(GuildQueueEvent.PlayerError, (queue, errorObj) => {
         // Emitted when the audio player errors while streaming audio track
-        error(null, `Player error event: ${error.errorObj}`);
+        error(null, `Player error event: ${errorObj.code}`);
         error(null, errorObj);
     });
     
@@ -74,7 +88,7 @@ export function handle_events (player, client) {
             msgSource: queue.metadata.channel,
             url: track.url,
             thumbnail: track.thumbnail ? track.thumbnail : null,    //Checking if thumbnail is something first...
-            description: `There are still ${queue.size} songs in queue`,
+            description: `There are ${queue.size} songs left in queue`,
             color: "#181818",
             listOfFields: [
                 { name: "Duration", value: track.duration, inline: true },
