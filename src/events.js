@@ -36,7 +36,7 @@ const shuffle_btn = new ButtonBuilder()
 const playback_btns = new ActionRowBuilder()
 .addComponents(stop_btn, pause_btn, next_track_btn, shuffle_btn);
 
-const defaultLoopMode = QueueRepeatMode.QUEUE
+const defaultLoopMode = QueueRepeatMode.OFF;
 
 /**
  * Enqueue song

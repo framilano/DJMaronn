@@ -46,13 +46,16 @@ export async function play(interaction) {
   
   //Actually play the music
   try {
-    result = await player.play(voiceChannel, sanitizedQuery, { requestedBy: interaction.user, nodeOptions: queueCreationOptions, searchEngine: "youtube" })
+    result = await player.play(voiceChannel, sanitizedQuery, { requestedBy: interaction.user, nodeOptions: {
+      ...queueCreationOptions,
+    } })
   } catch (e) {
     // Handle any errors that occur
     error(interaction.channelId, e.message);
     sendEmbedded({title: 'An error occurred while playing the song! ' + e.code, description: e.message, msgSource: interaction, editReply: true})
     return
   }
+
   
   //Queue before this play was empty (or never existed)
   if (!queue || queue.size == 0) await sendEmbedded({ title: `Starting new queue with: ${result.track.title}`, msgSource: interaction, url: result.track.url, editReply: true})
@@ -61,7 +64,7 @@ export async function play(interaction) {
       title: `Adding "${result.track.title}" to the queue`, 
       msgSource: interaction, 
       description: `There are ${queue.size} songs left in queue`,
-      url: result.track.url, 
+      url: result.url, 
       editReply: true
     })
   }

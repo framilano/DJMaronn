@@ -1,22 +1,13 @@
-import { Client, GatewayIntentBits, Events } from 'discord.js';
+import { Client, GatewayIntentBits } from 'discord.js';
 import jsonData from './config.json' with { type: "json" };
 import { Player } from 'discord-player';
-import { SoundcloudExtractor  } from 'discord-player-soundcloud';
-import { YoutubeExtractor   } from "discord-player-youtubei";
+import { YoutubeExtractor } from 'discord-player-youtubei';
 import { play, stop, skip, shuffle, loop, pause, filters } from './src/musicplayer.js';
-//import { voicePlay } from './src/voicemusicplayer.js';
 
 import { autoCompleteSongs, autoCompleteFilters } from './src/autocomplete.js';
 import { deleteOldBotMessagesCommand, checkCommandPermissions } from './src/discord-utils.js';
 import { init_slash_commands } from './src/loader.js';
 import { handle_events } from './src/events.js'
-//import { ProxyAgent } from 'undici'
-//import { addSpeechEvent, SpeechEvents } from "discord-speech-recognition";
-//import { joinVoiceChannel } from '@discordjs/voice';
-
-/***************** GLOBAL VARIABLES ****************/
-
-let lastTextChannel;
 
 
 /***************** SET UP ****************/
@@ -28,44 +19,15 @@ const player = new Player(client);
 //Handling Player events
 handle_events(player, client)
 
-
-/***************** VOICE RECOGNITION ****************/
-
-/**
- * 
-  addSpeechEvent(client, {
-    lang: "it-IT",
-    profanityFilter: false,
-  });
-
-  client.on(SpeechEvents.speech, async (msg) => {
-    const wakeWords = ["radio"]
-    const words = (msg.content ?? "").toLowerCase().split(/\s+/);
-    const wakeWordIndex = words.findIndex((word) => wakeWords.includes(word));
-    if (wakeWordIndex === -1) return;
-
-    const [command, ...args] = words.slice(wakeWordIndex + 1);
-    if (command === "riproducti") await voicePlay(msg, lastTextChannel)
-  });
- */
-
 /***************** EXTRACTORS FOR DISCORDJS ****************/
 
 
-// Enables SoundCloud Extractor
-//await player.extractors.register(SoundcloudExtractor);
-
 // Enables Youtube Extractor
 await player.extractors.register(YoutubeExtractor, {
-    downloads: {
-        ytdlp: {
-            cookiePath: "cookie.txt"
-        }
-    }
+  cookie: jsonData.cookie
 });
 
 client.on('interactionCreate', async interaction => {
-  lastTextChannel = interaction.channel;
   if (interaction.isChatInputCommand()) await handleChatCommands(interaction);
 	else if (interaction.isAutocomplete()) await handleAutoComplete(interaction)
   else if (interaction.isButton()) await handleButtons(interaction)
@@ -86,16 +48,7 @@ async function handleAutoComplete(interaction) {
 }
 
 async function handleChatCommands(interaction) {
-  /**
-   const voiceChannel = interaction.member.voice.channel;
-   joinVoiceChannel({
-     channelId: voiceChannel.id,
-     guildId: voiceChannel.guild.id,
-     adapterCreator: voiceChannel.guild.voiceAdapterCreator,
-     selfDeaf: false,
-   });
-   * 
-   */
+
   if (interaction.commandName === 'delete-messages') {
     deleteOldBotMessagesCommand(interaction)
     return
